@@ -4,6 +4,23 @@
 
 Главная идея — комбинировать поиск по векторной базе (ChromaDB) с генерацией ответа языковой моделью и **кешированием** результатов, чтобы снижать стоимость обращения к API и время ответа.
 
+## Структура проекта
+
+```
+assistant/
+├── app.py                 # CLI-приложение
+├── rag_pipeline.py        # RAG-оркестратор
+├── vector_store.py        # ChromaDB + эмбеддинги + chunking
+├── cache.py               # SQLite-кеш
+├── evaluate_ragas.py      # Оценка через RAGAS
+├── requirements.txt       # Зависимости
+├── data/
+│   └── docs.txt           # База знаний
+├── chroma_db/             # (генерируется) векторная БД ChromaDB
+├── api_rag_cache.db       # (генерируется) кеш ответов
+└── .env                   # Ключи API (не коммитить!)
+```
+
 ## Возможности
 
 - **Поиск по смыслу** — векторный поиск релевантных фрагментов в ChromaDB (косинусная близость).
@@ -62,14 +79,6 @@ py -3.11 -m venv venv
 pip install -r requirements.txt
 ```
 
-Linux / macOS:
-
-```bash
-python3.11 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-```
-
 ## Настройка
 
 Создайте файл `.env` в корне проекта:
@@ -84,7 +93,7 @@ OPENAI_API_KEY=sk-...ваш-ключ...
 
 Запуск интерактивного ассистента:
 
-```bash
+```powershell
 python app.py
 ```
 
@@ -101,7 +110,7 @@ python app.py
 
 ## Оценка качества (RAGAS)
 
-```bash
+```powershell
 python evaluate_ragas.py
 ```
 
@@ -110,23 +119,6 @@ python evaluate_ragas.py
 - **Faithfulness** — насколько ответ опирается на найденный контекст;
 - **Context Precision** — точность извлечённого контекста;
 - **Answer Relevancy** — релевантность ответа вопросу.
-
-## Структура проекта
-
-```
-assistant/
-├── app.py                 # CLI-приложение
-├── rag_pipeline.py        # RAG-оркестратор
-├── vector_store.py        # ChromaDB + эмбеддинги + chunking
-├── cache.py               # SQLite-кеш
-├── evaluate_ragas.py      # Оценка через RAGAS
-├── requirements.txt       # Зависимости
-├── data/
-│   └── docs.txt           # База знаний
-├── chroma_db/             # (генерируется) векторная БД ChromaDB
-├── api_rag_cache.db       # (генерируется) кеш ответов
-└── .env                   # Ключи API (не коммитить!)
-```
 
 ## Технологии
 
